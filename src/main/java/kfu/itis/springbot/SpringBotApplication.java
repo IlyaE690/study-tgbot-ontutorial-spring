@@ -1,5 +1,6 @@
 package kfu.itis.springbot;
 
+import kfu.itis.springbot.bot.config.DotenvConfig;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -7,7 +8,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class SpringBotApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(SpringBotApplication.class, args);
+		SpringApplication app = new SpringApplication(SpringBotApplication.class);
+		app.addInitializers(new DotenvConfig());
+		app.run(args);
 	}
-
 }

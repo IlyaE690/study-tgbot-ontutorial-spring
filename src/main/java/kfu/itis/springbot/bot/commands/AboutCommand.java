@@ -1,18 +1,19 @@
 package kfu.itis.springbot.bot.commands;
 
+import kfu.itis.springbot.bot.events.MessageEvent;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 import org.telegram.telegrambots.meta.api.objects.Update;
-import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
-import org.telegram.telegrambots.meta.generics.TelegramClient;
+
 
 @Component
 public class AboutCommand implements Command {
 
-    private final TelegramClient telegramClient;
+    private final ApplicationEventPublisher eventPublisher;
 
-    public AboutCommand(TelegramClient telegramClient) {
-        this.telegramClient = telegramClient;
+    public AboutCommand(ApplicationEventPublisher eventPublisher) {
+        this.eventPublisher = eventPublisher;
     }
 
     @Override
@@ -35,11 +36,8 @@ public class AboutCommand implements Command {
                     .chatId(chatId)
                     .text("Ghbdtn")
                     .build();
-            try {
-                telegramClient.execute(message);
-            } catch (TelegramApiException e) {
-                e.printStackTrace();
-            }
+            eventPublisher.publishEvent(new MessageEvent(this, message));
+
         }
     }
 

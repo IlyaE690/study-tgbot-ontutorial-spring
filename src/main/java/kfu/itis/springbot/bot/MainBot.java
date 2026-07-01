@@ -1,5 +1,6 @@
 package kfu.itis.springbot.bot;
 
+import kfu.itis.springbot.bot.commands.CommandHandler;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.client.okhttp.OkHttpTelegramClient;
@@ -16,9 +17,14 @@ import org.telegram.telegrambots.meta.generics.TelegramClient;
 @Component
 public class MainBot implements SpringLongPollingBot, LongPollingSingleThreadUpdateConsumer {
 
+    private final CommandHandler commandHandler;
+
     @Value("${bot.token}")
     private String botToken;
 
+    public MainBot(CommandHandler commandHandler) {
+        this.commandHandler = commandHandler;
+    }
 
     @Override
     public String getBotToken() {
@@ -32,21 +38,6 @@ public class MainBot implements SpringLongPollingBot, LongPollingSingleThreadUpd
 
     @Override
     public void consume(Update update) {
-        if (update.hasMessage() && update.getMessage().hasText()) {
-            // Set variables
-            String message_text = update.getMessage().getText();
-            long chat_id = update.getMessage().getChatId();
-
-            SendMessage message = SendMessage // Create a message object
-                    .builder()
-                    .chatId(chat_id)
-                    .text(message_text)
-                    .build();
-            try {
-                telegramClient.execute(message); // Sending our message object to user
-            } catch (TelegramApiException e) {
-                e.printStackTrace();
-            }
-        }
+        commandHandler.handle(update);
     }
 }
