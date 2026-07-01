@@ -1,7 +1,9 @@
 package kfu.itis.springbot.bot.commands;
 
 public enum CommandName {
-    ABOUT("ABOUT_COMMAND"), LANGUAGE("LANGUAGE_COMMAND"),;
+    ABOUT("ABOUT_COMMAND"),
+    LANGUAGE("LANGUAGE_COMMAND"),
+    START("START_COMMAND");
 
     private final String name;
 
