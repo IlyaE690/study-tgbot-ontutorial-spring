@@ -20,6 +20,12 @@ public class UserSession {
     @Column("first_name")
     private String firstName;
 
+    @Column("selected_expert_id")
+    private String selectedExpertId;
+
+    @Column("user_state")
+    private UserState userState;
+
 
     public Long getId() {
         return id;
@@ -43,5 +49,29 @@ public class UserSession {
 
     public void setLocale(String locale) {
         this.locale = locale;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getSelectedExpertId() {
+        return selectedExpertId;
+    }
+
+    public void setSelectedExpertId(String selectedExpertId) {
+        this.selectedExpertId = selectedExpertId;
+    }
+
+    public UserState getUserState() {
+        return userState;
+    }
+
+    public void setUserState(UserState userState) {
+        this.userState = userState;
     }
 }

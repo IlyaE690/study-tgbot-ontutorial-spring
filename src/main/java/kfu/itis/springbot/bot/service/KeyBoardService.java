@@ -29,6 +29,10 @@ public class KeyBoardService {
         row2.add(localizationService.getLocalizedMessage(chatId, "menu.language"));
         keyboard.add(row2);
 
+        KeyboardRow row3 = new KeyboardRow();
+        row3.add(localizationService.getLocalizedMessage(chatId, "menu.experts"));
+        keyboard.add(row3);
+
         ReplyKeyboardMarkup replyKeyboardMarkup = new ReplyKeyboardMarkup(keyboard);
         replyKeyboardMarkup.setResizeKeyboard(true);
         replyKeyboardMarkup.setOneTimeKeyboard(false);

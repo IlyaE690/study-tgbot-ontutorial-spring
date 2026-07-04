@@ -4,6 +4,7 @@ import kfu.itis.springbot.bot.events.MessageEvent;
 import kfu.itis.springbot.bot.model.UserSession;
 import kfu.itis.springbot.bot.service.KeyBoardService;
 import kfu.itis.springbot.bot.service.LocalizationService;
+import kfu.itis.springbot.bot.service.MessageTrackerService;
 import kfu.itis.springbot.bot.service.UserSessionService;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
@@ -24,16 +25,18 @@ public class LanguageCallbackCommand implements Command {
     private final LocalizationService localizationService;
     private final UserSessionService userSessionService;
     private final KeyBoardService keyboardService;
+    private final MessageTrackerService messageTrackerService;
 
     public LanguageCallbackCommand(ApplicationEventPublisher eventPublisher,
                                    LocalizationService localizationService,
                                    UserSessionService userSessionService,
-                                   KeyBoardService keyboardService
-    ) {
+                                   KeyBoardService keyboardService,
+                                   MessageTrackerService messageTrackerService) {
         this.eventPublisher = eventPublisher;
         this.localizationService = localizationService;
         this.userSessionService = userSessionService;
         this.keyboardService = keyboardService;
+        this.messageTrackerService = messageTrackerService;
     }
 
     @Override
@@ -51,6 +54,7 @@ public class LanguageCallbackCommand implements Command {
     public void handle(Update update) {
         Long chatId = update.getCallbackQuery().getMessage().getChatId();
         String callbackData = update.getCallbackQuery().getData();
+        messageTrackerService.deleteLastMessage(chatId);
         if (callbackData.equals(LanguageCommand.LANG_RU)) {
             userSessionService.setLocale(chatId, "ru");
             String switched = localizationService.getLocalizedMessage(

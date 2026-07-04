@@ -1,6 +1,7 @@
 package kfu.itis.springbot.bot.service;
 
 import kfu.itis.springbot.bot.model.UserSession;
+import kfu.itis.springbot.bot.model.UserState;
 import kfu.itis.springbot.bot.model.repo.UserSessionRepository;
 import org.springframework.stereotype.Service;
 
@@ -20,6 +21,7 @@ public class UserSessionService {
         return userSession.orElseGet(() -> {
             UserSession newSession = new UserSession();
             newSession.setChatId(chatId);
+            newSession.setUserState(UserState.IDLE);
             newSession.setLocale("ru");
             return userSessionRepository.save(newSession);
         });
@@ -34,5 +36,26 @@ public class UserSessionService {
         userSession.setLocale(locale);
         userSessionRepository.save(userSession);
 
+    }
+
+    public void setSelectedExpertId(Long chatId, String expertId) {
+        UserSession userSession = getOrCreateUserSession(chatId);
+        userSession.setSelectedExpertId(expertId);
+        userSessionRepository.save(userSession);
+    }
+
+    public void setUserState(Long chatId, UserState userState) {
+        UserSession userSession = getOrCreateUserSession(chatId);
+        userSession.setUserState(userState);
+        userSessionRepository.save(userSession);
+
+    }
+
+    public String getSelectedExpertId(Long chatId) {
+        return getOrCreateUserSession(chatId).getSelectedExpertId();
+    }
+
+    public UserState getUserState(Long chatId) {
+        return getOrCreateUserSession(chatId).getUserState();
     }
 }
