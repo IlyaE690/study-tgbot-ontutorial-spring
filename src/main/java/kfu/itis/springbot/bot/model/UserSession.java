@@ -26,6 +26,9 @@ public class UserSession {
     @Column("user_state")
     private UserState userState;
 
+    @Column("is_promo_activated")
+    private Boolean isPromoActivated;
+
 
     public Long getId() {
         return id;
@@ -74,4 +77,14 @@ public class UserSession {
     public void setUserState(UserState userState) {
         this.userState = userState;
     }
+
+    public Boolean getPromoActivated() {
+        return isPromoActivated;
+    }
+
+    public void setPromoActivated(Boolean promoActivated) {
+        isPromoActivated = promoActivated;
+    }
+
+
 }

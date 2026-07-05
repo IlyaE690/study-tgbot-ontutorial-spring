@@ -2,7 +2,8 @@ package kfu.itis.springbot.bot.model;
 
 public enum UserState {
     IDLE("IDLE"),
-    WAITING_FOR_EXPERT_QUESTION("WAITING_FOR_EXPERT_QUESTION");
+    WAITING_FOR_EXPERT_QUESTION("WAITING_FOR_EXPERT_QUESTION"),
+    WAITING_FOR_QUESTION("WAITING_FOR_QUESTION");;
 
     private final String name;
 

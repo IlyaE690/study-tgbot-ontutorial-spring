@@ -4,7 +4,9 @@ import kfu.itis.springbot.bot.service.MessageTrackerService;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.botapimethods.BotApiMethod;
+import org.telegram.telegrambots.meta.api.methods.groupadministration.GetChatMember;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
+import org.telegram.telegrambots.meta.api.objects.chatmember.ChatMember;
 import org.telegram.telegrambots.meta.api.objects.message.Message;
 import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 import org.telegram.telegrambots.meta.generics.TelegramClient;
@@ -34,5 +36,19 @@ public class EventsListener {
                     ((Message) sentMessage).getMessageId()
             );
         }
+    }
+
+    @EventListener
+    public void on(MemberEvent event) throws TelegramApiException {
+        ChatMember executed = telegramClient.execute(GetChatMember.builder()
+                .chatId(event.getChannelId())
+                .userId(event.getChatId())
+                .build()
+        );
+        String status = executed.getStatus();
+        boolean isMember = status != null
+                && !status.equalsIgnoreCase("left")
+                && !status.equalsIgnoreCase("kicked");
+        event.complete(isMember);
     }
 }

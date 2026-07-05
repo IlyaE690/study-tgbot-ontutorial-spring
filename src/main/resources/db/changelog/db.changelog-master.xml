@@ -6,5 +6,9 @@
                       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.29.xsd">
 
     <include file="initial.xml" relativeToChangelogFile="true"/>
+    <include file="add-selected-expert.xml" relativeToChangelogFile="true"/>
+    <include file="add-state.xml" relativeToChangelogFile="true"/>
+    <include file="add-promo.xml" relativeToChangelogFile="true"/>
+    <include file="add-promocode-table.xml" relativeToChangelogFile="true"/>
 
 </databaseChangeLog>
