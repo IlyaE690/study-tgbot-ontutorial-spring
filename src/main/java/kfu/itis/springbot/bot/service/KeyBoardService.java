@@ -23,6 +23,7 @@ public class KeyBoardService {
 
         KeyboardRow row1 = new KeyboardRow();
         row1.add(localizationService.getLocalizedMessage(chatId, "menu.about"));
+        row1.add(localizationService.getLocalizedMessage(chatId, "menu.fact"));
         keyboard.add(row1);
 
         KeyboardRow row2 = new KeyboardRow();
@@ -32,6 +33,7 @@ public class KeyBoardService {
 
         KeyboardRow row3 = new KeyboardRow();
         row3.add(localizationService.getLocalizedMessage(chatId, "menu.experts"));
+        row3.add(localizationService.getLocalizedMessage(chatId, "menu.ask"));
         keyboard.add(row3);
 
         ReplyKeyboardMarkup replyKeyboardMarkup = new ReplyKeyboardMarkup(keyboard);

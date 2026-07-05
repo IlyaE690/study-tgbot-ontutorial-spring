@@ -2,6 +2,7 @@ package kfu.itis.springbot.bot.commands;
 
 import kfu.itis.springbot.bot.events.MessageEvent;
 import kfu.itis.springbot.bot.model.UserState;
+import kfu.itis.springbot.bot.service.AiService;
 import kfu.itis.springbot.bot.service.UserSessionService;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
@@ -14,13 +15,15 @@ import java.util.Locale;
 public class QuestionHandlerCommand implements Command {
     private final UserSessionService userSessionService;
     private final ApplicationEventPublisher eventPublisher;
+    private final AiService aiService;
 
     public QuestionHandlerCommand(
             UserSessionService userSessionService,
-            ApplicationEventPublisher eventPublisher
-    ) {
+            ApplicationEventPublisher eventPublisher,
+            AiService aiService) {
         this.userSessionService = userSessionService;
         this.eventPublisher = eventPublisher;
+        this.aiService = aiService;
     }
 
     @Override
@@ -39,9 +42,10 @@ public class QuestionHandlerCommand implements Command {
         String question = update.getMessage().getText();
         Locale locale = userSessionService.getLocale(chatId);
         userSessionService.setUserState(chatId, UserState.IDLE);
+        String answer = aiService.answerQuestion(question, locale);
         SendMessage message = SendMessage.builder()
                 .chatId(chatId.toString())
-                .text("hard")
+                .text(answer)
                 .build();
         eventPublisher.publishEvent(new MessageEvent(this, message));
     }

@@ -1,7 +1,10 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version '3.4.1'
+	id 'org.springframework.boot' version '3.5.6'
 	id 'io.spring.dependency-management' version '1.1.7'
+}
+ext {
+	springAiVersion = "1.1.8"
 }
 
 group = 'kfu.itis'
@@ -19,6 +22,7 @@ dependencies {
 	implementation 'org.telegram:telegrambots-springboot-longpolling-starter:9.2.0'
 	implementation 'org.telegram:telegrambots-client:9.2.0'
 	implementation 'org.springframework.boot:spring-boot-starter-data-jdbc'
+	implementation 'org.springframework.ai:spring-ai-starter-model-openai'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	runtimeOnly 'org.postgresql:postgresql'
@@ -26,6 +30,11 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-web'
 
 	implementation 'io.github.cdimascio:java-dotenv:5.2.2'
+}
+dependencyManagement {
+	imports {
+		mavenBom "org.springframework.ai:spring-ai-bom:$springAiVersion"
+	}
 }
 
 tasks.named('test') {

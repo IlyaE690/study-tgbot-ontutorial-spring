@@ -11,13 +11,10 @@ import java.util.concurrent.ConcurrentHashMap;
 @Service
 public class ExpertService {
     private static final List<String> EXPERT_IDS = Arrays.asList(
-            "alexandr-shustanov",
-            "pavel-kislov",
-            "mikhail-polivaha",
-            "fedor-sazonov",
-            "ilya-sazonov",
-            "rustam-kuramshin",
-            "alexandr-kuchuk"
+            "ivan-ivanov",
+            "petr-petrov",
+            "mikhail-mikhailov"
+
     );
 
     private final Map<String, Expert> expertsByLocale = new ConcurrentHashMap<>();
